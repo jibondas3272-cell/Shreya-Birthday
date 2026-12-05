@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday, Shreya! 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #fff8f2; --blush: #f6c9d6; --blush-deep: #ec9ab4; --rose: #d97896;
+    --lav: #e6d4f2; --ink: #5a3f4f;
+    --soft-shadow: 0 18px 40px rgba(180,110,140,.18);
+    --script: "Great Vibes", "Brush Script MT", cursive;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Quicksand", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--sans); color: var(--ink); background: #f8d9e3; overflow: hidden;
+         -webkit-font-smoothing: antialiased; text-align: center; }
+
+  /* ---------- Background ---------- */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden;
+        background: radial-gradient(120% 80% at 50% 0%, #fff8f2 0%, rgba(255,248,242,0) 60%),
+                    linear-gradient(170deg, #fbeee6 0%, #f8d9e3 45%, #f3c3d3 75%, #efd0e4 100%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .6;
+          animation: drift 20s ease-in-out infinite alternate; }
+  .glow.a { width: 60vmax; height: 60vmax; left: -20vmax; top: -18vmax; background: radial-gradient(circle, #ffd6e4, rgba(255,214,228,0) 70%); }
+  .glow.b { width: 55vmax; height: 55vmax; right: -22vmax; top: 30%; background: radial-gradient(circle, #f4c2d6, rgba(244,194,214,0) 70%); animation-duration: 26s; }
+  .glow.c { width: 50vmax; height: 50vmax; left: 10%; bottom: -24vmax; background: radial-gradient(circle, #ecd6f5, rgba(236,214,245,0) 70%); animation-duration: 22s; }
+  @keyframes drift { to { transform: translate(5vmax, 4vmax) scale(1.08); } }
+  .mote { position: absolute; bottom: -20px; border-radius: 50%; opacity: 0;
+          background: radial-gradient(circle, #fff, rgba(255,240,246,0) 70%);
+          animation: rise linear infinite; }
+  @keyframes rise { 0% { transform: translate(0,0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(var(--dx,20px), -110vh); opacity: 0; } }
+
+  /* ---------- Screens ---------- */
+  .screen { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: flex-start;
+            gap: 14px; padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+            overflow-y: auto; z-index: 2; }
+  .screen.active { display: flex; animation: enter 1s cubic-bezier(.2,.7,.2,1) both; }
+  .screen > * { margin-top: auto; margin-bottom: auto; flex-shrink: 0; }
+  .screen > :first-child { margin-top: auto; }
+  @keyframes enter { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+  .script { font-family: var(--script); font-weight: 400; line-height: 1.1; }
+  .eyebrow { font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--rose); }
+  .hint { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--rose); }
+  .card { width: min(360px, calc(100vw - 36px)); padding: 24px 20px; border-radius: 26px; box-sizing: border-box;
+          background: linear-gradient(170deg, rgba(255,252,250,.94), rgba(253,236,242,.9));
+          border: 1px solid #fff; box-shadow: var(--soft-shadow); overflow-wrap: anywhere; }
+  button { font-family: var(--serif); font-size: 1.05rem; letter-spacing: .03em; cursor: pointer; border: none;
+           padding: 12px 28px; border-radius: 30px; color: #fff;
+           background: linear-gradient(135deg, #f2a6bf, #e0799b);
+           box-shadow: 0 10px 22px rgba(224,121,155,.35); -webkit-tap-highlight-color: transparent; }
+  button:active { transform: scale(.96); }
+  .hidden { display: none !important; }
+
+  /* Flower */
+  #flower-screen { overflow: hidden; cursor: pointer; }
+  .garden { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .gf { position: absolute; transform: scale(0); opacity: .92; animation: grow 1.1s cubic-bezier(.2,.8,.2,1) var(--d) forwards; }
+  @keyframes grow { to { transform: scale(1) rotate(var(--rot)); } }
+  .blossom { width: min(230px, 62vw); height: auto; overflow: visible; position: relative; z-index: 1;
+             filter: drop-shadow(0 16px 26px rgba(200,110,140,.25)); animation: sway 6s ease-in-out infinite; }
+  @keyframes sway { 50% { transform: rotate(2deg) translateY(-4px); } }
+  .p { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.25); opacity: .6; transition: transform 1.5s cubic-bezier(.2,.8,.2,1), opacity 1.2s; }
+  .blossom.open .p { transform: scale(1); opacity: 1; }
+  .blossom.open { animation: none; }
+  .flower-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+  #touch-text { font-family: var(--script); font-size: clamp(2rem, 8vw, 2.6rem); color: var(--rose); margin-top: 8px; transition: opacity .5s; }
+  .petal-fall { position: fixed; top: -40px; font-size: 1.2rem; pointer-events: none; z-index: 5; animation: fall linear forwards; }
+  @keyframes fall { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(var(--dx,40px), 110vh) rotate(540deg); opacity: 0; } }
+
+  /* PIN */
+  .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 18px 0; }
+  .pin-dots span { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--blush-deep); transition: background .3s; }
+  .pin-dots span.filled { background: var(--blush-deep); }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .key { aspect-ratio: 1; width: 100%; border-radius: 50%; padding: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 600;
+         color: var(--ink); background: linear-gradient(160deg, #fde3ec, #f7c6d6); box-shadow: 0 8px 18px rgba(200,120,150,.22); }
+  .key.blank { visibility: hidden; }
+  .status { min-height: 1.3em; margin-top: 12px; font-family: var(--serif); font-style: italic; color: var(--rose); }
+  .shake { animation: shake .45s; }
+  @keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+
+  /* Pattern lock */
+  .grid { display: grid; grid-template-columns: repeat(3, 76px); gap: 22px; margin: 8px; touch-action: none; position: relative; }
+  .dot { width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #fbe3ec);
+         border: 2px solid rgba(236,154,180,.6); display: flex; align-items: center; justify-content: center; transition: transform .2s; }
+  .dot::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--blush-deep); }
+  .dot.on { border-color: var(--rose); transform: scale(1.08); box-shadow: 0 0 20px rgba(236,154,180,.7); }
+  #lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  /* Cat */
+  .hang { position: relative; width: 90px; height: 90px; }
+  .hang .string { position: absolute; left: 50%; top: 0; width: 1.5px; height: 30px; background: rgba(180,120,140,.55); transform: translateX(-50%); }
+  .hang .cat-mini { position: absolute; left: 50%; top: 26px; width: 66px; transform: translateX(-50%); transform-origin: 50% -26px; animation: swing 4.5s ease-in-out infinite; }
+  @keyframes swing { 0%,100% { transform: translateX(-50%) rotate(-7deg); } 50% { transform: translateX(-50%) rotate(7deg); } }
+  .cat-stage { width: min(190px, 52vw); aspect-ratio: 1; animation: floatY 5s ease-in-out infinite; cursor: pointer; }
+  @keyframes floatY { 50% { transform: translateY(-10px); } }
+  .cat-stage svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 16px rgba(160,100,120,.25)); }
+  .tail { transform-origin: 170px 260px; animation: wag 1.6s ease-in-out infinite; }
+  @keyframes wag { 50% { transform: rotate(-18deg); } }
+  .eye { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+  @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  .happy { animation: hop .6s; }
+  @keyframes hop { 40% { transform: translateY(-30px) rotate(-6deg); } }
+  #meow { font-family: var(--serif); font-size: clamp(1rem, 3.8vw, 1.12rem); line-height: 1.7; text-align: left; white-space: pre-line; min-height: 4em; }
+
+  /* Balloons */
+  .balloon-field { position: relative; width: min(340px, 90vw); height: min(330px, 48vh); }
+  .balloon { position: absolute; width: 62px; height: 76px; border-radius: 50% 50% 48% 48%; cursor: pointer;
+             background: radial-gradient(circle at 35% 30%, #fff, var(--c) 50%); box-shadow: 0 10px 18px rgba(200,120,150,.2);
+             animation: bob 3.5s ease-in-out infinite alternate; transition: transform .25s, opacity .25s; }
+  .balloon.pop { transform: scale(1.5); opacity: 0; pointer-events: none; }
+  @keyframes bob { to { transform: translateY(-14px) rotate(3deg); } }
+
+  /* Riddle / password */
+  .riddle { font-family: var(--serif); font-size: 1.1rem; padding: 12px 18px; width: min(240px, 72vw); border-radius: 24px;
+            border: 1px solid var(--blush-deep); background: #fff; color: var(--ink); text-align: center; outline: none; }
+  .puppy { font-size: 4rem; display: inline-block; animation: puppyHop 1.6s ease-in-out infinite; }
+  @keyframes puppyHop { 0%,100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-10px) rotate(-6deg); } 75% { transform: translateY(-4px) rotate(6deg); } }
+
+  /* Envelope & letter */
+  .envelope { width: min(300px, 80vw); padding: 46px 20px; border-radius: 20px; cursor: pointer; background: linear-gradient(160deg, #fffaf8, #f8d6e2);
+              border: 1px solid #fff; box-shadow: var(--soft-shadow); animation: floatEnv 4s ease-in-out infinite; }
+  .envelope .big { font-size: 3rem; display: block; }
+  @keyframes floatEnv { 50% { transform: translateY(-8px); } }
+  .letter-line { display: block; text-align: left; margin-bottom: .9em; font-family: var(--serif); font-size: clamp(1rem, 3.8vw, 1.1rem); line-height: 1.6; opacity: 0; animation: lineIn .9s ease forwards; }
+  .letter-line.sign { text-align: right; font-style: italic; }
+  @keyframes lineIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Photo & cake */
+  .photo-frame { padding: 8px; background: #fff; border-radius: 18px; width: min(260px, 76vw); border: 6px solid #f6c2d3; box-shadow: var(--soft-shadow); }
+  .photo-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .cake-svg { width: min(230px, 66vw); height: auto; cursor: pointer; overflow: visible; filter: drop-shadow(0 14px 16px rgba(160,100,120,.25)); }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .5s ease-in-out infinite alternate; transition: opacity .3s, transform .3s; }
+  .flame.out { opacity: 0; transform: scale(.2); }
+  @keyframes flicker { to { transform: scale(.9, 1.1) skewX(-3deg); } }
+  .halo { transition: opacity .4s; }
+  .halo.out { opacity: 0; }
+  .smoke { opacity: 0; transform-box: fill-box; }
+  .smoke.run { animation: smokeUp 1.6s ease-out forwards; }
+  @keyframes smokeUp { 0% { opacity: .8; transform: translateY(0) scale(.5); } 100% { opacity: 0; transform: translateY(-38px) scale(1.6); } }
+  .slice { opacity: 0; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity 1s; }
+  .slice.show { opacity: 1; }
+  .slice.show.cut { transform: translate(16px, -26px) rotate(12deg); opacity: 0; }
+  .knife { opacity: 0; transform: translateY(-70px); transition: opacity .3s, transform .9s ease-in; }
+  .knife.run { opacity: 1; transform: none; }
+  .cut-mask { transition: opacity .3s; opacity: 0; }
+  .cut-mask.on { opacity: 1; }
+  .shake-cake { animation: shake .4s; }
+
+  .fish-float { position: fixed; bottom: -60px; font-size: 1.6rem; animation: rise2 linear forwards; pointer-events: none; z-index: 6; }
+  @keyframes rise2 { to { transform: translateY(-110vh) rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+  <div id="motes"></div>
+</div>
+
+<!-- 1. Flower -->
+<section id="flower-screen" class="screen active">
+  <div class="flower-wrap">
+    <svg class="blossom" id="blossom" viewBox="0 0 200 200" role="button" aria-label="Bloom the flower">
+      <defs>
+        <radialGradient id="pet" cx="50%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff5f8"/><stop offset="60%" stop-color="#f6c2d3"/><stop offset="100%" stop-color="#e99bb6"/>
+        </radialGradient>
+      </defs>
+      <g id="petals"></g>
+      <circle cx="100" cy="100" r="16" fill="#fbe2a8"/>
+      <circle cx="100" cy="100" r="8" fill="#f2c26a" opacity=".7"/>
+    </svg>
+  </div>
+  <div id="touch-text">Touch the blossom</div>
+</section>
+
+<!-- 2. PIN -->
+<section id="pin-screen" class="screen">
+  <div class="card" style="width:min(320px,88vw)">
+    <div class="eyebrow">Private</div>
+    <h2 style="font-weight:600;font-size:1.5rem;margin-top:8px">Enter your secret code</h2>
+    <p class="hint">a little hint: the day you were born</p>
+    <div class="pin-dots" id="pin-dots"><span></span><span></span><span></span><span></span></div>
+    <div class="keypad" id="keypad"></div>
+    <div class="status" id="pin-status"></div>
+  </div>
+</section>
+
+<!-- 3. Pattern lock -->
+<section id="lock" class="screen">
+  <div class="eyebrow">One more step</div>
+  <h2 style="font-weight:600;font-size:1.5rem">Unlock your birthday surprise</h2>
+  <p class="hint">Draw a pattern: hint, it's the letter <b>C</b> for Cat 🐾</p>
+  <div class="grid" id="grid"><svg id="lines"></svg></div>
+  <div class="status" id="status"></div>
+</section>
+
+<!-- 4. Cat -->
+<section id="cat-screen" class="screen">
+  <div class="eyebrow">With love</div>
+  <h1 class="script" style="font-size:clamp(3rem,14vw,4.6rem);color:var(--rose)">Happy Birthday!</h1>
+  <div class="hint" style="font-size:1.4rem;color:var(--ink)">Shreya Barua</div>
+  <div class="hang"><div class="string"></div>
+    <div class="cat-mini" id="hangCat">
+      <svg viewBox="0 0 100 80" width="66">
+        <ellipse cx="50" cy="48" rx="26" ry="22" fill="#f4a261"/>
+        <polygon points="30,34 28,12 42,26" fill="#f4a261"/><polygon points="70,34 72,12 58,26" fill="#f4a261"/>
+        <circle cx="40" cy="44" r="3" fill="#2b2140"/><circle cx="60" cy="44" r="3" fill="#2b2140"/>
+        <path d="M24 66 Q6 60 10 44" fill="none" stroke="#f4a261" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="cat-stage" id="cat">
+    <svg viewBox="0 0 340 340" aria-label="Cat">
+      <path class="tail" d="M250 290 Q330 280 310 200" fill="none" stroke="#f4a261" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="170" cy="270" rx="95" ry="60" fill="#f4a261"/>
+      <ellipse cx="170" cy="150" rx="105" ry="95" fill="#f4a261"/>
+      <polygon points="85,80 100,0 150,60" fill="#f4a261"/><polygon points="255,80 240,0 190,60" fill="#f4a261"/>
+      <polygon points="98,70 104,28 130,60" fill="#ffc2d1"/><polygon points="242,70 236,28 210,60" fill="#ffc2d1"/>
+      <ellipse class="eye" cx="125" cy="140" rx="14" ry="18" fill="#2b2140"/>
+      <ellipse class="eye" cx="215" cy="140" rx="14" ry="18" fill="#2b2140"/>
+      <circle cx="130" cy="134" r="5" fill="#fff"/><circle cx="220" cy="134" r="5" fill="#fff"/>
+      <polygon points="165,172 175,172 170,180" fill="#ff6b8b"/>
+      <path d="M170 180 Q158 196 146 188 M170 180 Q182 196 194 188" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/>
+      <g stroke="#2b2140" stroke-width="2" stroke-linecap="round">
+        <line x1="60" y1="165" x2="105" y2="170"/><line x1="58" y1="182" x2="105" y2="180"/>
+        <line x1="280" y1="165" x2="235" y2="170"/><line x1="282" y1="182" x2="235" y2="180"/>
+      </g>
+      <circle cx="100" cy="185" r="12" fill="#ff9eb8" opacity=".6"/><circle cx="240" cy="185" r="12" fill="#ff9eb8" opacity=".6"/>
+      <ellipse cx="125" cy="322" rx="24" ry="14" fill="#f4a261"/><ellipse cx="215" cy="322" rx="24" ry="14" fill="#f4a261"/>
+      <polygon points="170,-10 150,50 190,50" fill="#f6b8cb"/><circle cx="170" cy="-12" r="8" fill="#ffd86f"/>
+    </svg>
+  </div>
+  <div class="card" id="meow-card"><div id="meow"></div></div>
+  <button id="fishBtn" class="hidden">Pop the balloons 🎈</button>
+</section>
+
+<!-- 5. Balloons -->
+<section id="balloon-screen" class="screen">
+  <div class="eyebrow">Playtime</div>
+  <h2 class="script" style="font-size:clamp(2.4rem,10vw,3.2rem);color:var(--rose)">Pop the balloons</h2>
+  <p class="hint">tap each balloon</p>
+  <div class="balloon-field" id="balloon-field"></div>
+  <div class="status" id="balloon-count"></div>
+  <button id="to-quest" class="hidden">Continue 📜</button>
+</section>
+
+<!-- 6. Password -->
+<section id="quest-screen" class="screen">
+  <div class="card" id="quest-card" style="width:min(320px,88vw)">
+    <div class="eyebrow">Quest</div>
+    <h2 style="font-weight:600;font-size:1.5rem;margin-top:8px">Enter the password</h2>
+    <p class="hint">Hint: what's your dog name? 🐾</p>
+    <div class="puppy" aria-hidden="true">🐶</div>
+    <div style="margin:18px 0 6px"><input class="riddle" id="riddle" type="text" placeholder="password" autocomplete="off" autocapitalize="off"></div>
+    <button id="riddleBtn">Unlock 🗝️</button>
+    <div class="status" id="riddle-status"></div>
+  </div>
+</section>
+
+<!-- 7. Envelope -->
+<section id="envelope-screen" class="screen">
+  <div class="eyebrow">You have a letter</div>
+  <div class="envelope" id="envelope" role="button" aria-label="Open the letter">
+    <span class="big">💌</span><span class="hint">Tap to open</span>
+  </div>
+</section>
+
+<!-- 8. Letter -->
+<section id="letter-screen" class="screen">
+  <div class="eyebrow">With love</div>
+  <div class="card" id="letter-body"></div>
+  <button id="to-photo" class="hidden">Next 🎂</button>
+</section>
+
+<!-- 9. Photo & cake -->
+<section id="photo-screen" class="screen">
+  <div class="eyebrow">Make a wish</div>
+  <div class="photo-frame"><img src="photo.jpg" alt="Shreya with a birthday cake"></div>
+  <svg id="cake" class="cake-svg" viewBox="0 0 240 230" role="button" aria-label="Blow out the candle">
+    <defs>
+      <radialGradient id="haloGrad"><stop offset="0%" stop-color="#fff6c8" stop-opacity=".95"/><stop offset="100%" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="side" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f9c4d4"/><stop offset="1" stop-color="#eb98b3"/></linearGradient>
+      <clipPath id="cutClip">
+        <rect x="0" y="0" width="120" height="240"/>
+        <rect x="212" y="0" width="28" height="240"/>
+      </clipPath>
+    </defs>
+    <ellipse cx="120" cy="206" rx="112" ry="16" fill="#8a5a70" opacity=".18"/>
+    <g>
+      <path d="M8 184 V192 A112 20 0 0 0 232 192 V184 Z" fill="#e6b987"/>
+      <ellipse cx="120" cy="184" rx="112" ry="20" fill="#f3d2a2"/>
+    </g>
+    <g id="cakeBody">
+      <path d="M28 120 V176 A92 16 0 0 0 212 176 V120 Z" fill="url(#side)"/>
+      <ellipse cx="120" cy="120" rx="92" ry="16" fill="#ffe3ec"/>
+      <g fill="#fff">
+        <circle cx="40" cy="124" r="10"/><circle cx="64" cy="130" r="10"/><circle cx="90" cy="134" r="10"/>
+        <circle cx="120" cy="136" r="10"/><circle cx="150" cy="134" r="10"/><circle cx="176" cy="130" r="10"/><circle cx="200" cy="124" r="10"/>
+      </g>
+      <rect x="116" y="70" width="8" height="50" rx="3" fill="#f7c6d6"/>
+    </g>
+    <g id="slice" class="slice" style="transform-origin:166px 150px;transform-box:view-box">
+      <path d="M120 120 L212 120 L212 176 Q166 196 120 176 Z" fill="#f0a3bd"/>
+      <path d="M120 120 Q166 104 212 120 Z" fill="#ffe3ec"/>
+    </g>
+    <circle id="halo" class="halo" cx="120" cy="46" r="34" fill="url(#haloGrad)"/>
+    <g id="flame" class="flame">
+      <path d="M120 24 C128 36 128 46 120 56 C112 46 112 36 120 24Z" fill="#ffb347"/>
+      <path d="M120 36 C124 42 124 48 120 54 C116 48 116 42 120 36Z" fill="#fff3c4"/>
+    </g>
+    <circle class="smoke" cx="118" cy="26" r="6" fill="#fff"/>
+    <circle class="smoke" cx="124" cy="22" r="5" fill="#fff"/>
+    <g id="knife" class="knife">
+      <path d="M150 0 L180 0 L180 84 L150 84 Z" fill="#eef2f8" stroke="#b7c2d6" stroke-width="1.5"/>
+      <rect x="150" y="84" width="30" height="14" rx="6" fill="#d97896"/>
+    </g>
+  </svg>
+  <div class="hint" id="cake-hint">Tap the candle to blow it out 🕯️</div>
+  <button id="cutBtn" class="hidden">Cut the cake 🔪</button>
+</section>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function show(id) {
+    document.querySelectorAll(".screen.active").forEach(s => s.classList.remove("active"));
+    $(id).classList.add("active");
+  }
+  function spawnEmoji(emoji, n) {
+    for (let k = 0; k < n; k++) {
+      const h = document.createElement("div");
+      h.className = "fish-float"; h.textContent = emoji;
+      h.style.left = (30 + Math.random() * 40) + "%";
+      h.style.animationDuration = rnd(2.5, 4) + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4500);
+    }
+  }
+
+  // Background motes
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement("span");
+    p.className = "mote";
+    const s = rnd(3, 8);
+    p.style.width = p.style.height = s + "px";
+    p.style.left = rnd(0, 100) + "%";
+    p.style.setProperty("--dx", rnd(-40, 40) + "px");
+    p.style.animationDuration = rnd(14, 26) + "s";
+    p.style.animationDelay = rnd(0, 20) + "s";
+    $("motes").appendChild(p);
+  }
+
+  // ---------- 1. Flower ----------
+  const NS = "http://www.w3.org/2000/svg";
+  for (let i = 0; i < 8; i++) {
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", `rotate(${i * 45} 100 100)`);
+    const e = document.createElementNS(NS, "ellipse");
+    e.setAttribute("cx", "100"); e.setAttribute("cy", "58");
+    e.setAttribute("rx", "26"); e.setAttribute("ry", "44");
+    e.setAttribute("fill", "url(#pet)");
+    e.setAttribute("class", "p");
+    g.appendChild(e);
+    $("petals").appendChild(g);
+  }
+  const FLOWER_COLORS = ["#f6c2d3", "#f4a7c0", "#fbd3e0", "#e9bff0", "#d9c2f5", "#ffe1d6", "#fff0f5", "#f0a8b8"];
+  function flowerSVG(color) {
+    let petals = "";
+    for (let a = 0; a < 360; a += 72) {
+      petals += `<ellipse cx="50" cy="26" rx="15" ry="24" fill="${color}" transform="rotate(${a} 50 50)"/>`;
+    }
+    return `<svg viewBox="0 0 100 100" width="100%" height="100%">${petals}<circle cx="50" cy="50" r="9" fill="#fbe2a8"/></svg>`;
+  }
+  let bloomed = false;
+  function bloom() {
+    if (bloomed) return;
+    bloomed = true;
+    $("blossom").classList.add("open");
+    $("touch-text").style.opacity = 0;
+    const garden = document.createElement("div");
+    garden.className = "garden";
+    for (let i = 0; i < 30; i++) {
+      const f = document.createElement("div");
+      f.className = "gf";
+      const size = rnd(60, 150);
+      f.style.width = f.style.height = size + "px";
+      f.style.setProperty("--rot", rnd(0, 360) + "deg");
+      f.style.setProperty("--d", rnd(0, 1.2).toFixed(2) + "s");
+      f.style.left = rnd(-8, 100) + "%";
+      f.style.top = rnd(-8, 100) + "%";
+      f.innerHTML = flowerSVG(FLOWER_COLORS[i % FLOWER_COLORS.length]);
+      garden.appendChild(f);
+    }
+    $("flower-screen").insertBefore(garden, $("flower-screen").firstChild);
+    for (let k = 0; k < 20; k++) {
+      const p = document.createElement("span");
+      p.className = "petal-fall";
+      p.textContent = ["🌸", "🌷", "✿", "❀"][k % 4];
+      p.style.left = rnd(0, 100) + "%";
+      p.style.setProperty("--dx", rnd(-60, 60) + "px");
+      p.style.animationDuration = rnd(5, 9) + "s";
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 10000);
+    }
+    setTimeout(() => show("pin-screen"), 3200);
+  }
+  $("flower-screen").addEventListener("click", bloom);
+
+  // ---------- 2. PIN (1206) ----------
+  const PIN = "1206";
+  let entered = "";
+  const pinDots = [...document.querySelectorAll("#pin-dots span")];
+  ["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(k => {
+    const b = document.createElement("button");
+    b.className = "key" + (k === "" ? " blank" : "");
+    b.textContent = k;
+    if (k) b.addEventListener("click", () => pressKey(k));
+    $("keypad").appendChild(b);
+  });
+  function paintPin() { pinDots.forEach((d, i) => d.classList.toggle("filled", i < entered.length)); }
+  function pressKey(k) {
+    if (k === "⌫") { entered = entered.slice(0, -1); paintPin(); return; }
+    if (entered.length >= 4) return;
+    entered += k; paintPin();
+    if (entered.length === 4) {
+      setTimeout(() => {
+        if (entered === PIN) {
+          $("pin-status").textContent = "Welcome 🌷";
+          setTimeout(() => show("lock"), 600);
+        } else {
+          $("pin-status").textContent = "Not quite, try again";
+          const card = document.querySelector("#pin-screen .card");
+          card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+          setTimeout(() => { entered = ""; paintPin(); $("pin-status").textContent = ""; }, 500);
+        }
+      }, 200);
+    }
+  }
+
+  // ---------- 3. Pattern lock (C) ----------
+  const PATTERN = [2, 1, 0, 3, 6, 7, 8];
+  const grid = $("grid");
+  const dots = [];
+  for (let i = 0; i < 9; i++) {
+    const d = document.createElement("div");
+    d.className = "dot"; d.dataset.i = i;
+    grid.insertBefore(d, $("lines"));
+    dots.push(d);
+  }
+  let drawing = false, seq = [];
+  function idxAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    return el && el.classList.contains("dot") ? +el.dataset.i : null;
+  }
+  function drawLines() {
+    const g = grid.getBoundingClientRect();
+    $("lines").innerHTML = seq.map((n, k) => {
+      if (k === 0) return "";
+      const a = dots[seq[k - 1]].getBoundingClientRect();
+      const b = dots[n].getBoundingClientRect();
+      return `<line x1="${a.left + a.width / 2 - g.left}" y1="${a.top + a.height / 2 - g.top}" x2="${b.left + b.width / 2 - g.left}" y2="${b.top + b.height / 2 - g.top}" stroke="#e0799b" stroke-width="8" stroke-linecap="round" opacity=".8"/>`;
+    }).join("");
+  }
+  function touchDot(i) {
+    if (!seq.includes(i)) { seq.push(i); dots[i].classList.add("on"); }
+    drawLines();
+  }
+  function resetLock() {
+    seq = []; dots.forEach(d => d.classList.remove("on")); $("lines").innerHTML = "";
+  }
+  function checkLock() {
+    const ok = seq.length === PATTERN.length && seq.every((v, k) => v === PATTERN[k]);
+    if (ok) {
+      $("status").textContent = "Unlocked 🌸";
+      setTimeout(() => show("cat-screen"), 700);
+      setTimeout(typeMeow, 1400);
+    } else {
+      $("status").textContent = "Not quite, try again";
+      grid.classList.add("shake");
+      setTimeout(() => { grid.classList.remove("shake"); resetLock(); $("status").textContent = ""; }, 600);
+    }
+  }
+  grid.addEventListener("pointerdown", e => {
+    const i = idxAt(e.clientX, e.clientY);
+    if (i !== null) { resetLock(); drawing = true; touchDot(i); }
+  });
+  grid.addEventListener("pointermove", e => {
+    if (!drawing) return;
+    const i = idxAt(e.clientX, e.clientY);
+    if (i !== null) touchDot(i);
+  });
+  window.addEventListener("pointerup", () => {
+    if (!drawing) return;
+    drawing = false; checkLock();
+  });
+
+  // ---------- 4. Cat & message ----------
+  const msgText = "Meow! 🐾 Dear Shreya,\n\nWishing you a purr-fectly wonderful birthday! May your year be full of warm sunshine, cosy naps, cheerful laughter, and all the good things you deserve. Thank you for being such a lovely friend. Happy birthday! 💖";
+  let mi = 0;
+  function typeMeow() {
+    if (mi <= msgText.length) {
+      $("meow").textContent = msgText.slice(0, mi);
+      mi++;
+      setTimeout(typeMeow, 35);
+    } else {
+      $("fishBtn").classList.remove("hidden");
+    }
+  }
+  $("cat").addEventListener("click", () => {
+    const c = $("cat").querySelector("svg");
+    c.classList.remove("happy"); void c.getBoundingClientRect(); c.classList.add("happy");
+    spawnEmoji("💖", 6);
+  });
+  $("hangCat").addEventListener("click", () => spawnEmoji("💖", 3));
+
+  // ---------- 5. Balloons ----------
+  const BALLOON_COLORS = ["#ffb3cc", "#d9c2f5", "#ffd6e0", "#f7c9a9", "#c9e4ff"];
+  let popped = 0;
+  function buildBalloons() {
+    const field = $("balloon-field");
+    if (field.childElementCount) return;
+    for (let i = 0; i < 5; i++) {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      b.style.setProperty("--c", BALLOON_COLORS[i]);
+      b.style.left = (6 + i * 18 + rnd(0, 4)) + "%";
+      b.style.top = (8 + rnd(0, 60)) + "%";
+      b.style.animationDelay = (-rnd(0, 3)).toFixed(2) + "s";
+      b.addEventListener("click", () => {
+        if (b.classList.contains("pop")) return;
+        b.classList.add("pop");
+        popped++;
+        spawnEmoji("✨", 3);
+        if (popped === 5) {
+          $("balloon-count").textContent = "A tiny note floats out... 📜";
+          $("to-quest").classList.remove("hidden");
+        } else {
+          $("balloon-count").textContent = `Popped ${popped} of 5 🎈`;
+        }
+      });
+      field.appendChild(b);
+    }
+  }
+  $("fishBtn").addEventListener("click", () => {
+    show("balloon-screen");
+    buildBalloons();
+  });
+  $("to-quest").addEventListener("click", () => show("quest-screen"));
+
+  // ---------- 6. Password (hambu) ----------
+  const PASSWORD = "hambu";
+  function checkPassword() {
+    if ($("riddle").value.trim().toLowerCase() === PASSWORD) {
+      $("riddle-status").textContent = "You got it! 💌";
+      setTimeout(() => show("envelope-screen"), 700);
+    } else {
+      $("riddle-status").textContent = "Not quite, try again 🐾";
+      const card = $("quest-card");
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    }
+  }
+  $("riddleBtn").addEventListener("click", checkPassword);
+  $("riddle").addEventListener("keydown", e => { if (e.key === "Enter") checkPassword(); });
+
+  // ---------- 7–8. Envelope & letter ----------
+  const LETTER = [
+    "Dear Shreya ❤️,",
+    "First of all, Happiest Birthday to you! 🥳🎂",
+    "I don't know how to put everything into words, but I just want to say that I'm really glad to have a friend like you. You are an amazing person, and I hope you never stop smiling, because you genuinely deserve all the happiness in the world.",
+    "May this new chapter of your life bring you endless happiness, beautiful memories, success, and everything your heart wishes for. I hope all your little dreams turn into reality and you always find reasons to smile, even on your hardest days.",
+    "We may have our own busy lives, but I hope our friendship always stays the same. Thank you for being such a lovely friend.",
+    "And remember, no matter how much older you get, you'll always be the same crazy Shreya! 😂❤️",
+    "Once again, Happy Birthday, Shreya! Keep smiling, keep shining, and never change who you are.",
+    "With lots of love and best wishes,<br>Your Friend ❤️"
+  ];
+  $("envelope").addEventListener("click", () => {
+    show("letter-screen");
+    const body = $("letter-body");
+    if (!body.childElementCount) {
+      LETTER.forEach((text, i) => {
+        const p = document.createElement("p");
+        p.className = "letter-line" + (i === LETTER.length - 1 ? " sign" : "");
+        p.innerHTML = text;
+        p.style.animationDelay = (0.3 + i * 0.9) + "s";
+        body.appendChild(p);
+      });
+      setTimeout(() => $("to-photo").classList.remove("hidden"), 300 + LETTER.length * 900 + 400);
+    }
+  });
+  $("to-photo").addEventListener("click", () => show("photo-screen"));
+
+  // ---------- 9. Photo & cake ----------
+  let candleOut = false, cut = false;
+  function blowCandle() {
+    if (candleOut) return;
+    candleOut = true;
+    $("flame").classList.add("out");
+    $("halo").classList.add("out");
+    document.querySelectorAll(".smoke").forEach((s, i) => {
+      s.style.animationDelay = (i * 0.25) + "s";
+      s.classList.add("run");
+    });
+    $("cake-hint").textContent = "Make a wish… ✨";
+    $("cutBtn").classList.remove("hidden");
+  }
+  $("cake").addEventListener("click", blowCandle);
+  $("cutBtn").addEventListener("click", () => {
+    if (cut) return;
+    cut = true;
+    $("cutBtn").classList.add("hidden");
+    $("knife").classList.add("run");
+    setTimeout(() => {
+      $("knife").classList.remove("run");
+      $("cakeBody").setAttribute("clip-path", "url(#cutClip)");
+      $("slice").classList.add("show");
+      requestAnimationFrame(() => requestAnimationFrame(() => $("slice").classList.add("cut")));
+      $("cake").classList.add("shake-cake");
+      $("cake-hint").textContent = "Happy Birthday, Shreya! 🎉";
+      spawnEmoji("🎉", 12);
+    }, 950);
+  });
+</script>
+</body>
+</html>
